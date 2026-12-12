@@ -17,7 +17,7 @@
 
 Готовая сборка лежит в разделе **Releases** этого репозитория:
 
-**Releases → последний релиз → `CreateFullAssembly-Aironaftik.zip`** (~1.23 ГБ)
+**https://github.com/rtyfghvbn12/minecraft-all-of-create-aeronautics-real/releases/latest** → `CreateFullAssembly-Aironaftik.zip` (~1.22 ГБ)
 
 Внутри — импортируемый инстанс для Prism Launcher / MultiMC: все моды, конфиги,
 квесты, KubeJS-скрипты и шейдерпаки. Ничего докладывать не нужно.
