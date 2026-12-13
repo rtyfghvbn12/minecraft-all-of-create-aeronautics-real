@@ -28,7 +28,7 @@
    другой лаунчер, он не подходит.
 2. В Legacy Launcher создай профиль (например `aeroserver`) и открой его папку игры:
    кнопка **«Папка»** в окне лаунчера (или **Настройки → Открыть папку игры**).
-   Обычно это `%APPDATA%\.tlauncher\legacy\aeroserver\game` — там лежат
+   Обычно это `%APPDATA%\.tlauncher\legacy\minecraft\game` — там лежат
    `mods`, `config`, `versions`.
 3. Распакуй скачанный ZIP. Скопируй **содержимое папки `.minecraft`** в эту папку
    `game` — то есть `mods`, `config`, `kubejs`, `defaultconfigs`, `shaderpacks`,
