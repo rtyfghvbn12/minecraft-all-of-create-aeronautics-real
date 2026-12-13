@@ -18,8 +18,7 @@
 ## Шаг 2. Папка игры
 
 1. Выдели профиль и нажми кнопку **«Папка»** (открывает папку игры).
-   Если кнопки нет — открой вручную:
-   `%APPDATA%\.tlauncher\legacy\aeroserver\game`
+   Если кнопки нет — **Настройки → Открыть папку игры**.
 2. В этой папке уже есть `versions`, `libraries`, `assets` — их не удаляй.
 
 ## Шаг 3. Распаковка сборки
@@ -42,8 +41,7 @@ Legacy Launcher сам NeoForge не ставит, поэтому один ра�
    (https://neoforged.net/ → Downloads → 1.21.1, или из Releases этого репозитория).
 2. Запусти файл (двойной клик; если не открывается —
    `java -jar neoforge-21.1.268-installer.jar`).
-3. Выбери **Install client**, в поле пути укажи
-   `C:\Users\<ты>\AppData\Roaming\.tlauncher\legacy\aeroserver\game`
+3. Выбери **Install client**, в поле пути укажи папку игры из шага 2
    и нажми **OK**.
 4. В `game\versions` появится папка `neoforge-21.1.268` (или `NeoForge 1.21.1`).
 

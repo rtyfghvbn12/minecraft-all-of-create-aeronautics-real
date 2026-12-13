@@ -12,7 +12,7 @@
 
 **Изменено**
 - Документация переведена с Prism Launcher на **Legacy Launcher**
-  (папка `%APPDATA%\.tlauncher\legacy\<профиль>\game`).
+  (папка игры открывается кнопкой «Папка» в лаунчере).
 - Добавлены скрипты автообновления адреса сервера:
   `tools/host_broadcast.py` (хост) и `tools/friend_update.py` + `.bat`/`.sh` (друзья).
 

@@ -6,7 +6,7 @@
 Раз в 30 секунд спрашивает у общего канала ntfy.sh текущий адрес сервера
 и, если он изменился, сам правит servers.dat в лаунчерах:
   * Prism Launcher / MultiMC / PolyMC (instances/*/minecraft и instances/*/.minecraft)
-  * TLauncher (%APPDATA%\\.tlauncher\\legacy\\*/game)
+  * Legacy Launcher (папка профиля legacy/*/game)
   * ванильный .minecraft
 
 Работает на Windows 10/11, macOS и Linux. Нужен только Python 3.8+.
@@ -250,7 +250,7 @@ def relevant(paths, include_all=False):
 
 
 def candidate_paths():
-    """Все вероятные servers.dat: ванильный, TLauncher, Prism/MultiMC."""
+    """Все вероятные servers.dat: ванильный, Legacy Launcher, Prism/MultiMC."""
     home = os.path.expanduser("~")
     appdata = os.environ.get("APPDATA") or os.path.join(home, "AppData", "Roaming")
     localapp = os.environ.get("LOCALAPPDATA") or os.path.join(home, "AppData", "Local")
@@ -266,7 +266,7 @@ def candidate_paths():
     add(os.path.join(home, ".minecraft", "servers.dat"))
     add(os.path.join(home, "Library", "Application Support", "minecraft", "servers.dat"))
 
-    # 2) TLauncher (legacy)
+    # 2) Legacy Launcher (папка профилей `.tlauncher\legacy` — его собственная)
     for base in (os.path.join(appdata, ".tlauncher", "legacy"),
                  os.path.join(home, ".tlauncher", "legacy"),
                  os.path.join(localapp, ".tlauncher", "legacy")):
