@@ -1,43 +1,62 @@
 # Minecraft — «All of Create / Aeronautics» — сервер `3218`
 
-Сборка и документация для приватного сервера под кодовым названием **3218**.
-База: **CREATE: Full Assembly 1.0.3** + серверные моды, квесты FTB Quests и KubeJS.
+Приватный сервер и клиентская сборка на базе **CREATE: Full Assembly 1.0.3**.
 
 | | |
 |---|---|
-| Адрес сервера | `46.188.109.48:3218` |
+| Лаунчер | **Legacy Launcher** |
 | Minecraft | `1.21.1` |
 | Загрузчик | NeoForge `21.1.268` |
-| Java | 21 |
-| Модов в клиенте | 620 |
-| Память клиента | 12 ГБ (уже прописано в сборке) |
-| Онлайн-режим | выключен (`online-mode=false`), лицензия не нужна |
+| Java | 21 (Legacy Launcher качает сам) |
+| Модов | 620 |
+| Память | 12 ГБ (минимум 10) |
+| Онлайн-режим | выключен (`online-mode=false`) — лицензия не нужна |
+| Адрес сервера | выдаётся автоматически, запись в списке: **Aironaftik 3218** |
 
 ## Скачать сборку
 
-Готовая сборка лежит в разделе **Releases** этого репозитория:
+**https://github.com/rtyfghvbn12/minecraft-all-of-create-aeronautics-real/releases/latest**
 
-**https://github.com/rtyfghvbn12/minecraft-all-of-create-aeronautics-real/releases/latest** → `CreateFullAssembly-Aironaftik.zip` (~1.22 ГБ)
+Файл: `CreateFullAssembly-Aironaftik.zip` (~1.22 ГБ). Внутри — все моды, конфиги,
+квесты FTB Quests, KubeJS-скрипты и шейдерпаки.
 
-Внутри — импортируемый инстанс для Prism Launcher / MultiMC: все моды, конфиги,
-квесты, KubeJS-скрипты и шейдерпаки. Ничего докладывать не нужно.
+## Установка (Legacy Launcher) — 5 шагов
 
-## Установка (кратко)
+1. Скачай **Legacy Launcher**: https://llaun.ch/ — установи, запусти, введи любой ник
+   (лицензия не нужна).
+2. В Legacy Launcher создай профиль (например `aeroserver`) и открой его папку:
+   кнопка **«Папка»** в окне лаунчера, либо вручную
+   `%APPDATA%\.tlauncher\legacy\aeroserver\game`
+   (там лежат `mods`, `config`, `versions` и т.д.).
+3. Распакуй скачанный ZIP. Скопируй **содержимое папки `.minecraft`** в эту папку
+   `game` — то есть `mods`, `config`, `kubejs`, `defaultconfigs`, `shaderpacks`,
+   `servers.dat` и остальное. Файлы `instance.cfg` и `mmc-pack.json` из архива
+   **не нужны** — они для Prism.
+4. Установи NeoForge: скачай `neoforge-21.1.268-installer.jar`
+   (с https://neoforged.net/ или из раздела Releases) и запусти.
+   Выбери **Install client** и укажи папку `...\.tlauncher\legacy\aeroserver\game`.
+5. В Legacy Launcher выбери версию **NeoForge 1.21.1** (появится после установки),
+   поставь память 10240–12288 МБ в настройках и нажми **Играть**.
 
-1. Установи [Prism Launcher](https://prismlauncher.org/download/) (нужна Java 21 — Prism предложит скачать).
-2. Prism → **Add Instance → Import** → выбери ZIP → OK.
-3. Проверь память: **Edit → Settings → Memory** — должно быть 12 ГБ (в архиве уже стоит).
-4. **Play**. Первый запуск долгий (5–20 минут): скачиваются Minecraft 1.21.1 и NeoForge 21.1.268.
-5. Сервер `Aironaftik 3218` уже добавлен в список. Если нет — **Multiplayer → Add Server** → `46.188.109.48:3218`.
+Первый запуск долгий (5–20 минут) — мод-лоадер инициализирует 620 модов.
 
-Подробно, с решением проблем: [docs/INSTALL.md](docs/INSTALL.md).
+Подробно и с решением проблем: [docs/INSTALL.md](docs/INSTALL.md).
+
+## Адрес сервера меняется сам
+
+Публичного постоянного IP у сервера нет, поэтому адрес обновляется автоматически:
+
+- в игре в списке серверов должна быть запись **Aironaftik 3218**;
+- если она не подключается — запусти `friend_update` из папки `tools`
+  (Windows: `friend_update.bat`, macOS/Linux: `sh friend_update.sh`). Скрипт раз в
+  30 секунд забирает свежий адрес и сам правит `servers.dat`. Python 3 обязателен.
 
 ## Что внутри
 
-- 620 мод (Create, Create: Aeronautics, Sable, Quest и сотни аддонов);
+- 620 модов (Create, Create: Aeronautics, Sable, Apotheosis, Xaero и сотни аддонов);
 - все квесты FTB Quests;
 - KubeJS-скрипты и рецепты;
-- конфиги сервера и клиента (FancyMenu, Sodium/Iris, Xaero и т.д.);
+- конфиги клиента и сервера (FancyMenu, Sodium/Iris, Xaero и т.д.);
 - шейдерпаки в папке `shaderpacks`.
 
 Полный список модов: [mods-list.txt](mods-list.txt).
@@ -48,8 +67,9 @@
 
 ## Важно
 
-- Версии модов на клиенте и сервере должны совпадать. Если сервер обновился —
-  скачай новый релиз, старую папку инстанса можно не удалять (Prism создаст новую).
-- Моды `tracks_in_bogs`, `createxaerosworldmaptraintracker` и `sable_sa_compat`
-  в сборку не входят: они ломали подключение к выделенному серверу.
-- Вопросы и баги — в Issues этого репозитория или напрямую Aironaftik.
+- Версии модов на клиенте и сервере должны совпадать: если сервер обновился —
+  скачай новый релиз.
+- Свои моды не добавляй: сервер проверяет совместимость и откажет в подключении.
+- `Create: Geo-Resonance` убран из сборки: он крашил клиент на старте
+  (`Cannot access enchantment information before it has been loaded`).
+- Вопросы и баги — в Issues этого репозитория.
