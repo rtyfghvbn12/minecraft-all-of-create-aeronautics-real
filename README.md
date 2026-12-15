@@ -8,7 +8,7 @@
 | Minecraft | `1.21.1` |
 | Загрузчик | NeoForge `21.1.268` |
 | Java | 21 (Legacy Launcher качает сам) |
-| Модов | 620 |
+| Модов | 614 |
 | Память | 12 ГБ (минимум 10) |
 | Онлайн-режим | выключен (`online-mode=false`) — лицензия не нужна |
 | Адрес сервера | выдаётся автоматически, запись в списке: **Aironaftik 3218** |
@@ -18,8 +18,8 @@
 
 **https://github.com/rtyfghvbn12/minecraft-all-of-create-aeronautics-real/releases/latest**
 
-Файл: `CreateFullAssembly-Aironaftik.zip` (~1.22 ГБ). Внутри — все моды, конфиги,
-квесты FTB Quests, KubeJS-скрипты и шейдерпаки.
+Файл: `CreateFullAssembly-Aironaftik-v1.2.zip` (~1.3 ГБ). Внутри — все моды,
+конфиги, квесты FTB Quests, KubeJS-скрипты и шейдерпаки.
 
 ## Установка (Legacy Launcher) — 5 шагов
 
@@ -40,7 +40,7 @@
 5. В Legacy Launcher выбери версию **NeoForge 1.21.1** (появится после установки),
    поставь память 10240–12288 МБ в настройках и нажми **Играть**.
 
-Первый запуск долгий (5–20 минут) — мод-лоадер инициализирует 620 модов.
+Первый запуск долгий (5–20 минут) — мод-лоадер инициализирует 614 модов.
 
 Подробно и с решением проблем: [docs/INSTALL.md](docs/INSTALL.md).
 
@@ -59,7 +59,7 @@
 
 ## Что внутри
 
-- 620 модов (Create, Create: Aeronautics, Sable, Apotheosis, Xaero и сотни аддонов);
+- 614 модов (Create, Create: Aeronautics, Sable, Apotheosis, Xaero и сотни аддонов);
 - все квесты FTB Quests;
 - KubeJS-скрипты и рецепты;
 - конфиги клиента и сервера (FancyMenu, Sodium/Iris, Xaero и т.д.);
@@ -78,4 +78,8 @@
 - Свои моды не добавляй: сервер проверяет совместимость и откажет в подключении.
 - `Create: Geo-Resonance` убран из сборки: он крашил клиент на старте
   (`Cannot access enchantment information before it has been loaded`).
+- `Create: The Air Wars` убран: из-за него не отрисовывались собранные объекты
+  (sub-level'ы Create: Aeronautics / Sable). Это главный фикс версии **v1.2**.
+- Шейдеры (Iris) в v1.2 отключены — они проверялись как причина проблем с
+  рендером. Шейдерпаки лежат в архиве и включатся позже.
 - Вопросы и баги — в Issues этого репозитория.
