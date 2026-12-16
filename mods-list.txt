@@ -76,6 +76,7 @@ YungsBridges-1.21.1-NeoForge-5.1.1.jar
 Zeta-1.1-41.jar
 absolute_kinematics-1.0.1.jar
 advanced-xray-neoforge-21.0.1-1.21.1-1.21.jar
+adventurers_harness-1.4-NeoForge-1.21.1.jar
 advgear-1.0.2.jar
 aero_cam_sync-1.4.0.jar
 aero_propeller_addon-1.21.1-1.0.0.jar
@@ -183,6 +184,7 @@ create-shufflefilter-2.2.0-neo.jar
 create-signalworks-1.21.1-1.0.0.jar
 create-stockmarket-1.1.1+mc1.21.1.jar
 create-stuff-additions_neoforge-1.21.1_v2.1.5a.jar
+create_adventurers_harness-1.3-NeoForge-1.21.1.jar
 create_aeronautics_assembly_line-1.2-neoforge-1.21.1.jar
 create_aeronautics_automated_logistics-0.7.0.jar
 create_aeronautics_easy_assembly-1.1.0.jar
@@ -607,7 +609,6 @@ weatherworks-1.5.0.jar
 westernpump-0.0.14.jar
 whistles-1.21.1-0.1.1.jar
 wirelessstress-0.1.0+1.21.1-neoforge235.jar
-worldedit-mod-7.3.8.jar
 worldshaper-utilities-3.0.0+mc1.21.1-neoforge.jar
 xaerominimap-neoforge-1.21.1-26.6.0.jar
 xaeroworldmap-neoforge-1.21.1-1.47.0.jar
