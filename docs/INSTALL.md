@@ -102,8 +102,10 @@ information before it has been loaded`**
 - Старый iMac 2014 (i5, 16 ГБ DDR3, Radeon R9 M290X 2 ГБ) — это минимум
   для такой сборки: играть можно на 2 чанках и низком разрешении,
   но 60 FPS не жди.
-- **macOS**: сборка, скорее всего, не запустится — Sodium и Sable требуют
-  OpenGL 4.5+, а macOS даёт максимум 4.1. На iMac нужна Windows (Boot Camp).
+- **macOS (Big Sur и новее)**: сборка не запустится. macOS даёт максимум
+  OpenGL 4.1, а Veil требует 4.3+ (bindless textures, compute shaders),
+  Sable — 4.4 (buffer storage), Sodium — 4.5+. На iMac нужна Windows
+  через Boot Camp (iMac 2014 поддерживает Windows 10).
 
 **Не работает мини-карта**
 - В сборке Xaero (Minimap + World Map) и JourneyMap (он обязателен для
