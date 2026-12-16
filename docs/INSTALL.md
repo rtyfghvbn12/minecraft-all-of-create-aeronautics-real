@@ -2,7 +2,8 @@
 
 ## Что нужно
 
-- Windows 10/11 (также работает на macOS/Linux, но проще всего на Windows).
+- Windows 10/11 — проще всего. macOS (Big Sur и новее) тоже работает:
+  см. пункты про macOS в разделе «Решение проблем».
 - **Legacy Launcher** — https://legacylauncher.ru/ (легаси-лаунчер, лицензия не нужна).
   Не путать с **TLauncher** (tlauncher.ru) — это другой лаунчер, он не подходит.
 - ~15 ГБ свободного места (моды ~1.3 ГБ + библиотеки/Minecraft).
@@ -102,10 +103,22 @@ information before it has been loaded`**
 - Старый iMac 2014 (i5, 16 ГБ DDR3, Radeon R9 M290X 2 ГБ) — это минимум
   для такой сборки: играть можно на 2 чанках и низком разрешении,
   но 60 FPS не жди.
-- **macOS (Big Sur и новее)**: сборка не запустится. macOS даёт максимум
-  OpenGL 4.1, а Veil требует 4.3+ (bindless textures, compute shaders),
-  Sable — 4.4 (buffer storage), Sodium — 4.5+. На iMac нужна Windows
-  через Boot Camp (iMac 2014 поддерживает Windows 10).
+- **macOS (Big Sur и новее)**: играть можно. macOS даёт максимум OpenGL 4.1,
+  поэтому у Sable и Veil (ядро Create: Aeronautics) часть быстрых путей
+  отключается и включаются программные обходные пути: Sable проверяет
+  `OpenGL44 / GL_ARB_buffer_storage` и откатывается на обычный staging-буфер,
+  Veil пишет `Multi-Bind unsupported, using legacy` и не использует
+  индирект-рендер. На iMac 2014 это уже проверено — заход на сервер работал.
+- **Sodium и Iris на macOS**: они рассчитаны на OpenGL 4.5, а мак даёт 4.1,
+  поэтому с ними игра на macOS, как правило, не работает или чёрный экран.
+  Перенеси из `game\mods` в `game\mods_off` файлы `sodium-*`, `sodium-extra-*`,
+  `iris-*`, `colorwheel-*`, `DistantHorizons-*`, `createbetterfps-*`.
+  Сборка без них запускается, просто рисует всё штатным рендером Minecraft.
+- **Сколько ждать на iMac**: 2–4 чанка прорисовки, 4 симуляции, окно 1280×720,
+  графика Fast, частицы Minimal. 10–25 FPS — реальный потолок для
+  Radeon R9 M290X 2 ГБ, 60 FPS не будет.
+- Windows через Boot Camp (iMac 2014 поддерживает Windows 10) остаётся
+  лучшим вариантом для этой сборки: там доступны Sodium и все шейдеры.
 
 **Не работает мини-карта**
 - В сборке Xaero (Minimap + World Map) и JourneyMap (он обязателен для
