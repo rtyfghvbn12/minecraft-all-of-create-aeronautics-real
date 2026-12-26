@@ -8,17 +8,17 @@
 | Minecraft | `1.21.1` |
 | Загрузчик | NeoForge `21.1.268` |
 | Java | 21 (Legacy Launcher качает сам) |
-| Модов | 615 |
+| Модов | 624 |
 | Память | 8 ГБ heap (ОЗУ 16 ГБ) |
 | Онлайн-режим | выключен (`online-mode=false`) — лицензия не нужна |
 | Адрес сервера | выдаётся автоматически, запись в списке: **Aironaftik 3218** |
-| Сейчас | `192.168.1.114:3218` — только внутри локальной сети |
+| Сейчас | `192.168.1.115:3218` — только внутри локальной сети |
 
 ## Скачать сборку
 
 **https://github.com/rtyfghvbn12/minecraft-all-of-create-aeronautics-real/releases/latest**
 
-Файл: `CreateFullAssembly-Aironaftik-v1.2.zip` (~1.3 ГБ). Внутри — все моды,
+Файл: `CreateFullAssembly-Aironaftik-v1.3.zip` (~1.3 ГБ). Внутри — все моды,
 конфиги, квесты FTB Quests, KubeJS-скрипты и шейдерпаки.
 
 ## Установка (Legacy Launcher) — 5 шагов
@@ -40,7 +40,7 @@
 5. В Legacy Launcher выбери версию **NeoForge 1.21.1** (появится после установки),
    поставь память **8 ГБ** (8192 МБ) в настройках и нажми **Играть**.
 
-Первый запуск долгий (5–20 минут) — мод-лоадер инициализирует 615 модов.
+Первый запуск долгий (5–20 минут) — мод-лоадер инициализирует 624 мода.
 
 Подробно и с решением проблем: [docs/INSTALL.md](docs/INSTALL.md).
 
@@ -54,12 +54,16 @@
   (Windows: `friend_update.bat`, macOS/Linux: `sh friend_update.sh`). Скрипт раз в
   30 секунд забирает свежий адрес и сам правит `servers.dat`. Python 3 обязателен.
 
-**Сейчас** сервер доступен только в локальной сети: `192.168.1.114:3218`.
+**Сейчас** сервер доступен только в локальной сети: `192.168.1.115:3218`.
 Внешний адрес для друзей появится позже и придёт через `friend_update` сам.
 
 ## Что внутри
 
-- 615 модов (Create, Create: Aeronautics, Sable, Apotheosis, Xaero и сотни аддонов);
+- 624 мода (Create, Create: Aeronautics, Sable, Apotheosis, Xaero и сотни аддонов);
+- оптимизации клиента: ImmediatelyFast, EntityCulling, BadOptimizations,
+  Dynamic FPS, Particle Core, RRLS, CreateBetterFPS, ModernFix 5.29.1;
+- оптимизации сервера: Noisium, ServerCore, AI-Improvements, ModernFix 5.29.1
+  (они же стоят на клиенте — иначе сервер не пустит);
 - все квесты FTB Quests;
 - KubeJS-скрипты и рецепты;
 - конфиги клиента и сервера (FancyMenu, Sodium/Iris, Xaero и т.д.);
@@ -80,7 +84,14 @@
   (`Cannot access enchantment information before it has been loaded`).
 - `Create: The Air Wars` убран: из-за него не отрисовывались собранные объекты
   (sub-level'ы Create: Aeronautics / Sable). Это главный фикс версии **v1.2**.
-- Шейдеры (Iris) в v1.2 отключены — они проверялись как причина проблем с
+- `FindMe 3.3.5` убран из набора и архива **v1.3**: он крашил клиент на
+  NeoForge 21.1.268 (`Payload findme:position_request may not be sent to the
+  server!`). Если обновляешься с v1.2 — удали `game\mods\findme-3.3.5-neoforge.jar`.
+- В **v1.3** моды не удалялись — только добавлены и обновлены оптимизационные
+  (клиент + сервер). Не добавлены: `MoreCulling` (все версии требуют
+  `minecraft < 1.21.1`) и `Sodium 0.8.15` / `Sodium Extra 0.9.7` (нужен
+  Veil ≥ 4.5.3); остались рабочие Sodium 0.8.13 / Sodium Extra 0.9.4.
+- Шейдеры (Iris) пока отключены — они проверялись как причина проблем с
   рендером. Шейдерпаки лежат в архиве и включатся позже.
 - Вопросы и баги — в Issues этого репозитория.
 - **macOS** (Big Sur и новее): играть можно. Мак даёт OpenGL 4.1, поэтому

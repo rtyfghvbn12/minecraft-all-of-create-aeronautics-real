@@ -15,13 +15,13 @@ import struct
 import time
 import zipfile
 
-SERVER_IP = '46.188.109.48:3218'
+SERVER_IP = '192.168.1.115:3218'
 
 INSTANCE_CFG = """InstanceType=OneSix
-name=Create: Full Assembly — Aironaftik
+name=Create: Full Assembly - Aironaftik
 iconKey=default
 OverrideMemory=true
-MaxMemAlloc=12288
+MaxMemAlloc=8192
 MinMemAlloc=2048
 OverrideJavaVersion=false
 JoinServerOnLaunch=false
@@ -36,18 +36,45 @@ MMC_PACK = """{
 }
 """
 
-README = """CREATE: FULL ASSEMBLY — AIRONAFTIK 3218
-=======================================
+README = """Create: Full Assembly — Aironaftik 3218 (v1.3)
+==============================================
 
-Сервер:  %s
+Сборка для Legacy Launcher (https://legacylauncher.ru/) и Prism Launcher.
+Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 624 мода, память 8 ГБ.
 
-1. Установи Prism Launcher: https://prismlauncher.org/download/
-2. Prism -> Add Instance -> Import -> выбери этот ZIP.
-3. Edit -> Settings -> Memory: 12288 MB (12 GB), Java 21.
-4. Play. Первый запуск 5-20 минут (скачиваются Minecraft и NeoForge).
+Legacy Launcher:
+  1) Создай профиль (например aeroserver) и открой папку игры:
+     кнопка «Папка» в окне лаунчера (или Настройки -> Открыть папку игры).
+  2) Скопируй туда содержимое папки .minecraft из этого архива
+     (instance.cfg и mmc-pack.json не нужны).
+  3) Поставь NeoForge 21.1.268 (Install client, та же папка игры).
+  4) Запускай версию NeoForge 1.21.1. Память: 8192 МБ (8 ГБ).
 
-Сервер уже добавлен в список. Если нет: Multiplayer -> Add Server -> %s
-""" % (SERVER_IP, SERVER_IP)
+Prism Launcher:
+  Add Instance -> Import -> этот ZIP. Память уже прописана: 8192 МБ.
+
+Сервер: %s (только локальная сеть). Запись «Aironaftik 3218» уже в списке
+серверов. Внешний адрес для друзей появится позже и будет обновляться
+скриптом tools/friend_update.
+
+Что нового в v1.3:
+  - оптимизация клиента: ImmediatelyFast 1.6.15, EntityCulling 1.12.3,
+    BadOptimizations 3.0.1, Dynamic FPS 3.11.4, Particle Core 0.3.3,
+    RRLS 5.0.11 (быстрая загрузка), возвращён CreateBetterFPS 1.1.5;
+  - оптимизация сервера: Noisium 2.3.0, ServerCore 1.5.19 (включены
+    activation-range, кэш командных блоков, быстрый поиск биомов),
+    AI-Improvements 0.5.3;
+  - ModernFix обновлён 5.28.0 -> 5.29.1;
+  - моды не удалялись: только добавлены и обновлены;
+  - FindMe 3.3.5 исключён из набора (крашил клиент на NeoForge 21.1.268).
+
+Если обновляешься с v1.2: удали из game\\mods файлы
+findme-3.3.5-neoforge.jar и modernfix-neoforge-5.28.0+mc1.21.1.jar,
+затем скопируй новые mods и config из архива (удобнее переименовать
+старые mods в mods_old и скопировать новые целиком).
+
+Подробно: docs/INSTALL.md в репозитории.
+""" % SERVER_IP
 
 
 def nbt_string(name, value):
@@ -140,7 +167,7 @@ def build(server, client, out):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--server', default=r'C:\Users\asov1\Desktop\minecraft\servers\aironaftik_3218')
+    ap.add_argument('--server', default=r'D:\minecraft\servers\aironaftik_3218')
     ap.add_argument('--client', default=r'C:\Users\asov1\AppData\Roaming\.tlauncher\legacy\aeroserver\game')
     ap.add_argument('--out', default=r'C:\Users\asov1\Desktop\minecraft\packs\CreateFullAssembly-Aironaftik.zip')
     a = ap.parse_args()
