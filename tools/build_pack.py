@@ -15,7 +15,7 @@ import struct
 import time
 import zipfile
 
-SERVER_IP = '192.168.1.115:3218'
+SERVER_IP = '46.188.109.48:3218'
 
 INSTANCE_CFG = """InstanceType=OneSix
 name=Create: Full Assembly - Aironaftik
@@ -53,9 +53,9 @@ Legacy Launcher:
 Prism Launcher:
   Add Instance -> Import -> этот ZIP. Память уже прописана: 8192 МБ.
 
-Сервер: %s (только локальная сеть). Запись «Aironaftik 3218» уже в списке
-серверов. Внешний адрес для друзей появится позже и будет обновляться
-скриптом tools/friend_update.
+Сервер: %s (белый IP, доступен из интернета). Запись «Aironaftik 3218» уже
+в списке серверов; если адрес изменится, его обновит скрипт
+tools/friend_update.
 
 Что нового в v1.3:
   - оптимизация клиента: ImmediatelyFast 1.6.15, EntityCulling 1.12.3,
